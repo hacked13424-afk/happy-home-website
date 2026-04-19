@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Home Real Estate | Premium Property Advisor Sialkot</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #c5a059;
+            --accent-hover: #e2bd78;
+            --text-light: #ccd6f6;
+            --text-dark: #333;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-font { font-family: 'Playfair Display', serif; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: var(--primary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .btn-add-nav {
+            background: var(--accent);
+            padding: 8px 15px;
+            border-radius: 4px;
+            color: var(--primary) !important;
+            font-weight: 600 !important;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), 
+                        url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: var(--text-light); }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold { background: var(--accent); color: var(--primary); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); }
+
+        /* --- PROPERTY MANAGEMENT (ADD SECTION) --- */
+        .admin-section {
+            background: var(--gray);
+            padding: 80px 0;
+            display: none; /* Toggled via JS */
+        }
+
+        .form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group.full { grid-column: 1 / -1; }
+        
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary); }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        /* --- PROPERTIES GRID --- */
+        .section-padding { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); }
+        .section-title div { width: 80px; height: 4px; background: var(--accent); margin: 10px auto; }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .property-card:hover { transform: translateY(-10px); }
+
+        .prop-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 4px 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        .prop-img { width: 100%; height: 220px; object-fit: cover; }
+        
+        .prop-content { padding: 20px; }
+        
+        .prop-price { color: var(--accent); font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        
+        .prop-location { font-size: 0.9rem; color: #777; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover { background: var(--primary); color: white; transform: scale(1.05); }
+        .service-card i { font-size: 3rem; color: var(--accent); margin-bottom: 20px; }
+
+        /* --- FLOATING ELEMENTS --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .call-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--primary);
+                flex-direction: column;
+                padding: 40px;
+                transition: 0.4s;
+            }
+            .nav-links.active { left: 0; }
+            .hamburger { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .call-btn span { display: none; }
+            .call-btn { width: 60px; height: 60px; justify-content: center; border-radius: 50%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/923341338182" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:03341338182" class="call-btn">
+        <i class="fas fa-phone-alt"></i>
+        <span>Call Expert</span>
+    </a>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">HAPPY<span>HOME</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="javascript:void(0)" class="btn-add-nav" onclick="toggleAdmin()">+ Add Property</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container" data-aos="fade-up">
+            <h1>Trusted Property Advisors in Sialkot</h1>
+            <p>Your gateway to premium residential and commercial real estate solutions.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#properties" class="btn btn-gold">Explore Properties</a>
+                <a href="tel:03341338182" class="btn" style="border: 2px solid white; color: white;">Get Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="adminSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Property Management Panel</h2>
+                <div></div>
+                <p>Add a new listing to your website instantly.</p>
+            </div>
+            <div class="form-container">
+                <form id="propertyForm">
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label>Property Title</label>
+                            <input type="text" id="pTitle" placeholder="e.g. 10 Marla Luxury Villa in Citi Housing" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (PKR)</label>
+                            <input type="text" id="pPrice" placeholder="e.g. 2.5 Crore" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="pLocation" placeholder="e.g. Sialkot Cantt" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Property Type</label>
+                            <select id="pType">
+                                <option value="BUY">For Sale (Buy)</option>
+                                <option value="SELL">Looking to Sell</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="pImg" placeholder="https://image-link.com/house.jpg" required>
+                        </div>
+                        <div class="form-group full">
+                            <label>Description</label>
+                            <textarea id="pDesc" rows="4" placeholder="Mention features like bedrooms, baths, society name..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%;">Save Property Listing</button>
+                    <button type="button" class="btn" onclick="toggleAdmin()" style="width: 100%; margin-top: 10px; background: #eee;">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-flex" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" style="width: 100%; border-radius: 10px; box-shadow: 20px 20px 0 var(--accent);" alt="Sialkot Property">
+                </div>
+                <div data-aos="fade-left">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>About Happy Home</h2>
+                        <div style="margin: 10px 0;"></div>
+                    </div>
+                    <p>Happy Home Real Estate Sialkot is a name synonymous with trust and professionalism. With years of experience in the local market, we specialize in helping clients find their dream residential homes and high-yield commercial investments.</p>
+                    <br>
+                    <p>Our 4.7-star rating is a testament to our commitment to transparent dealing and fast response times.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services" style="background: var(--gray);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <div></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" onclick="document.getElementById('properties').scrollIntoView()">
+                    <i class="fas fa-home"></i>
+                    <h3>Buying Property</h3>
+                    <p>Discover verified listings in premium societies across Sialkot.</p>
+                </div>
+                <div class="service-card" onclick="toggleAdmin()">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Selling Property</h3>
+                    <p>List your property with us to reach thousands of potential buyers.</p>
+                </div>
+                <div class="service-card" onclick="window.location.href='#contact'">
+                    <i class="fas fa-key"></i>
+                    <h3>Rental Services</h3>
+                    <p>Hassle-free management for commercial and residential rentals.</p>
+                </div>
+                <div class="service-card" onclick="window.location.href='https://wa.me/923341338182'">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Investment Consulting</h3>
+                    <p>Strategic advice on upcoming housing projects and commercial growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="properties">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Properties</h2>
+                <div></div>
+            </div>
+            <div class="properties-grid" id="propertiesContainer">
+                </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="reviews" style="background: var(--primary); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Client Reviews</h2>
+                <div></div>
+                <p style="color: var(--accent); font-weight: 700; font-size: 1.2rem;">4.7 ★ Rating (9 Google Reviews)</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" style="background: var(--secondary); border: none;">
+                    <p>"Responsible people with efficient response. Handled my transaction very smoothly."</p>
+                    <h4 style="margin-top: 15px; color: var(--accent);">- Client Sialkot</h4>
+                </div>
+                <div class="service-card" style="background: var(--secondary); border: none;">
+                    <p>"Absolutely fantastic experience working with this property team! Everything was professional."</p>
+                    <h4 style="margin-top: 15px; color: var(--accent);">- Investor</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <div></div>
+            </div>
+            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div style="background: var(--primary); color: white; padding: 40px; border-radius: 10px;">
+                    <h3 style="margin-bottom: 20px;">Contact Details</h3>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> FGFP+WQW Property Advisor, Sialkot</p>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-phone-alt" style="color: var(--accent);"></i> 0334 1338182</p>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-clock" style="color: var(--accent);"></i> Open 24 Hours</p>
+                    <a href="https://wa.me/923341338182" class="btn btn-gold" style="width: 100%; margin-top: 20px;">WhatsApp Chat</a>
+                </div>
+                <div style="border-radius: 10px; overflow: hidden; height: 300px;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108215.15855734277!2d74.43603410528643!3d32.493992224446345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391ee9001f308891%3A0x633d7b90212008!2sSialkot%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1711200000000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #050c18; color: #888; padding: 50px 0; text-align: center;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 20px;">HAPPY HOME REAL ESTATE</h2>
+            <p>Trusted Property Advisors in Sialkot, Pakistan.</p>
+            <div style="margin: 20px 0; display: flex; justify-content: center; gap: 20px; font-size: 1.5rem;">
+                <i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-linkedin"></i>
+            </div>
+            <p>© 2026 Happy Home Real Estate. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Admin Toggle
+        function toggleAdmin() {
+            const panel = document.getElementById('adminSection');
+            if(panel.style.display === 'block') {
+                panel.style.display = 'none';
+                window.location.href = "#properties";
+            } else {
+                panel.style.display = 'block';
+                panel.scrollIntoView();
+            }
+        }
+
+        // Logic for Properties
+        const propertiesContainer = document.getElementById('propertiesContainer');
+        const propertyForm = document.getElementById('propertyForm');
+
+        // Initial Dummy Data if LocalStorage is empty
+        const defaultProperties = [
+            {
+                title: "Modern 10 Marla Luxury Villa",
+                price: "2.85 Crore",
+                location: "Citi Housing, Sialkot",
+                type: "BUY",
+                img: "https://images.unsplash.com/photo-1600585154340-be6191dae10c?auto=format&fit=crop&w=600&q=80",
+                desc: "Newly built with 5 bedrooms and modern architecture."
+            },
+            {
+                title: "Commercial Corner Plot",
+                price: "1.2 Crore",
+                location: "Kashmir Road, Sialkot",
+                type: "SELL",
+                img: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=600&q=80",
+                desc: "Prime location for shops or offices."
+            }
+        ];
+
+        function loadProperties() {
+            let props = JSON.parse(localStorage.getItem('happyHomeProps')) || defaultProperties;
+            propertiesContainer.innerHTML = '';
+            
+            props.forEach((p, index) => {
+                const card = `
+                    <div class="property-card" data-aos="fade-up">
+                        <span class="prop-badge">${p.type}</span>
+                        <img src="${p.img}" class="prop-img" onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80'">
+                        <div class="prop-content">
+                            <p class="prop-price">PKR ${p.price}</p>
+                            <h3 style="margin-bottom:10px;">${p.title}</h3>
+                            <p class="prop-location"><i class="fas fa-map-marker-alt"></i> ${p.location}</p>
+                            <p style="font-size:0.85rem; color:#666; margin-bottom:20px;">${p.desc}</p>
+                            <div style="display:flex; gap:10px;">
+                                <a href="https://wa.me/923341338182?text=I am interested in this property: ${p.title} - ${p.location}" class="btn btn-gold" style="flex:1; text-align:center;">${p.type === 'BUY' ? 'Buy Now' : 'Inquire Now'}</a>
+                                <button onclick="deleteProperty(${index})" style="background:#ff4757; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                propertiesContainer.innerHTML += card;
+            });
+        }
+
+        propertyForm.onsubmit = (e) => {
+            e.preventDefault();
+            const newProp = {
+                title: document.getElementById('pTitle').value,
+                price: document.getElementById('pPrice').value,
+                location: document.getElementById('pLocation').value,
+                type: document.getElementById('pType').value,
+                img: document.getElementById('pImg').value,
+                desc: document.getElementById('pDesc').value
+            };
+
+            let props = JSON.parse(localStorage.getItem('happyHomeProps')) || defaultProperties;
+            props.unshift(newProp);
+            localStorage.setItem('happyHomeProps', JSON.stringify(props));
+            
+            propertyForm.reset();
+            toggleAdmin();
+            loadProperties();
+            alert("Property Added Successfully!");
+        };
+
+        function deleteProperty(index) {
+            if(confirm("Are you sure you want to delete this listing?")) {
+                let props = JSON.parse(localStorage.getItem('happyHomeProps')) || defaultProperties;
+                props.splice(index, 1);
+                localStorage.setItem('happyHomeProps', JSON.stringify(props));
+                loadProperties();
+            }
+        }
+
+        // Initial Load
+        loadProperties();
+    </script>
+</body>
+</html>
